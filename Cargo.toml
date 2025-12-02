@@ -1,0 +1,34 @@
+[package]
+name = "nirvana-daemon"
+version = "0.1.0"
+edition = "2021"
+description = "System daemon for Nirvana Shell - audio, notifications, clipboard, niri IPC, network, power"
+license = "MIT"
+authors = ["Parth Sarthi"]
+
+[dependencies]
+# Niri IPC - exact version for compatibility  
+niri-ipc = "0.1"
+
+# Async runtime
+tokio = { version = "1", features = ["full", "net", "sync", "signal"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# D-Bus for notifications, network (NetworkManager), power (UPower)
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

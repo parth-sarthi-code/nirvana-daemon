@@ -1,0 +1,22 @@
+# Build artifacts
+/target/
+debug/
+release/
+
+# Cargo lock (optional - can include for binaries)
+# Cargo.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime
+*.log
+*.sock
